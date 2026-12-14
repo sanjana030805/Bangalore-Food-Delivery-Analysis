@@ -1,0 +1,17 @@
+
+import pandas as pd
+df=pd.read_csv("data/food_delivery_orders.csv", parse_dates=["date"])
+print("Rows:", len(df))
+print(df.describe(include="all").to_string())
+print("\n--- Revenue by Cuisine ---")
+print(df.groupby("cuisine")["revenue"].sum().sort_values(ascending=False))
+print("\n--- Revenue by Area ---")
+print(df.groupby("area")["revenue"].sum().sort_values(ascending=False))
+print("\n--- Avg Rating by Cuisine ---")
+print(df.groupby("cuisine")["rating"].mean().round(2).sort_values(ascending=False))
+print("\n--- Discount vs Revenue Correlation ---")
+print(df[["discount_pct","revenue","orders","rating"]].corr().round(2))
+print("\n--- Key Insights ---")
+print(f"Total Revenue: Rs.{df.revenue.sum():,.0f} | Total Orders: {df.orders.sum():,} | Avg Rating: {df.rating.mean():.2f}")
+print(f"Top Cuisine: {df.groupby('cuisine').revenue.sum().idxmax()} | Top Area: {df.groupby('area').revenue.sum().idxmax()}")
+df.to_csv("data/cleaned_data.csv", index=False)
